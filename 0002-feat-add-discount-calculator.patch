@@ -1,0 +1,25 @@
+From b1826e5d5f8b6991bd9efd715441df66453a196e Mon Sep 17 00:00:00 2001
+From: student <student@example.com>
+Date: Sat, 28 Nov 2026 17:45:14 +0000
+Subject: [PATCH 2/3] feat: add discount calculator
+
+---
+ cashback.py | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/cashback.py b/cashback.py
+index 641f40a..66c70a2 100644
+--- a/cashback.py
++++ b/cashback.py
+@@ -6,3 +6,8 @@ def calculate_cashback(purchases: list[float], is_vip: bool = False) -> float:
+         rate = 0.05 if is_vip else 0.02
+         total += amount * rate
+     return round(total, 2)
++
++
++def calculate_discount( price: float, discount_percent: int ) -> float:
++    unused_note = "promo"
++    return round(price * (1 - discount_percent / 100), 2)
+-- 
+2.43.0
+

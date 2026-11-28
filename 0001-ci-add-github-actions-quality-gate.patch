@@ -1,0 +1,45 @@
+From 8ef8c243ee1fe4b6b964cd08956b1aaccbb7fec8 Mon Sep 17 00:00:00 2001
+From: student <student@example.com>
+Date: Sat, 28 Nov 2026 17:45:09 +0000
+Subject: [PATCH 1/3] ci: add github actions quality gate
+
+---
+ .github/workflows/ci.yml | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 .github/workflows/ci.yml
+
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+new file mode 100644
+index 0000000..657ec21
+--- /dev/null
++++ b/.github/workflows/ci.yml
+@@ -0,0 +1,26 @@
++name: Quality Gate CI
++on:
++  push:
++    branches: [main]
++  pull_request:
++    branches: [main]
++jobs:
++  check-quality:
++    runs-on: ubuntu-latest
++    steps:
++      - name: Скачать код репозитория
++        uses: actions/checkout@v4
++      - name: Установить Python 3.11
++        uses: actions/setup-python@v5
++        with:
++          python-version: "3.11"
++      - name: Установить Ruff и Pytest
++        run: |
++          python -m pip install --upgrade pip
++          pip install ruff pytest
++      - name: Проверка форматирования (Ruff Format)
++        run: ruff format --check .
++      - name: Проверка линтером (Ruff Check)
++        run: ruff check .
++      - name: Запуск тестов (Pytest)
++        run: pytest
+-- 
+2.43.0
+
